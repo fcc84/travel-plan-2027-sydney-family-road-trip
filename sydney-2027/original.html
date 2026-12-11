@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sydney family road trip</title>
+<meta name="claude:search" content="A bilingual English and Traditional Chinese (Hong Kong) infographic itinerary for a ten-day family road trip around Sydney, the Blue Mountains, Port Stephens and the Hunter Valley with two young children. It shows a colour-coded route strip of where to sleep each night, a day-by-day schedule with drive times and toddler tips, hotel picks against a nightly budget, and driving and arrival advice. Reads like a travel agency itinerary or road-trip planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel for a young family: cheerful, clear, never cluttered
+   IDEA a road-trip ticket wallet: a colour-coded strip of where you sleep, then the day sheets
+   PICTURE route strip of nine nights, each base drawn as a small scene (sails, Three Sisters, dunes + whale, plane)
+   COLOUR harbour blue field, white; base colours blue / haze violet / dune orange / slate; coral star for HK-family favourites
+   TYPE Fredoka display + Nunito text, Noto Sans HK for Chinese
+   LAYOUT blue hero with title, flights and the strip full width; day list with hanging dates; stays as 2x2 panels; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1420);--ink:light-dark(#12202f,#eaf0f7);--mute:light-dark(#4f5d6e,#a3b3c6);--card:light-dark(#f2f6fb,#142135);--line:light-dark(#dce3ec,#26384f);--sea:light-dark(#0a66c8,#0b2c55);--seaInk:#ffffff;--syd:light-dark(#0a66c8,#5aa2ff);--blu:light-dark(#5650d0,#9a96ff);--ps:light-dark(#d9661f,#ff9a55);--apt:light-dark(#5d6b7e,#a7b4c4);--hv:light-dark(#3f8a22,#7dcc5a);--star:light-dark(#e23d4d,#ff7a85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito","Noto Sans HK",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Fredoka","Noto Sans HK",system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+h3{font-size:20px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.zh{font-family:"Noto Sans HK","Nunito",sans-serif}
+.both .zh{display:block;color:var(--mute);font-size:.92em}
+.both h1 .zh,.both h2 .zh,.both h3 .zh{color:inherit;opacity:.78;font-size:.72em;margin-top:4px;font-weight:500}
+.l-en .zh{display:none}.l-zh .en{display:none}
+.nw{white-space:nowrap}
+/* hero */
+.hero{background:var(--sea);color:var(--seaInk)}
+.hero .zh{color:#dbe9ff}
+.hero .strip .zh{color:var(--mute)}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px}
+.lang button{font:700 15px "Nunito","Noto Sans HK",sans-serif;color:#fff;background:none;border:0;border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0a4d99}
+.lang button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+.sub{font-size:17px;margin:12px 0 0;max-width:62ch}
+.flights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:22px 0}
+.fl{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center}
+.fl b{font:600 22px "Fredoka",sans-serif}
+.fl .code{font:600 15px "Fredoka",sans-serif;background:#fff;color:#0a4d99;border-radius:8px;padding:2px 8px}
+.fl small{grid-column:1/-1;font-size:14px;opacity:.9}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-top:4px}
+.figs div{border-top:1px solid rgba(255,255,255,.35);padding-top:8px}
+.figs b{display:block;font:600 clamp(24px,3vw,30px) "Fredoka",sans-serif}
+.figs span{font-size:14px}
+/* route strip */
+.strip{background:var(--bg);color:var(--ink);border-radius:18px;padding:16px;margin-top:24px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px 6px}
+.blk{border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--c) 13%,var(--bg));display:flex;flex-direction:column}
+.blk svg{display:block;width:100%;height:96px}
+.blk .lab{padding:8px 12px 12px}
+.blk .lab b{font:600 18px "Fredoka","Noto Sans HK",sans-serif;color:var(--c);display:block}
+.blk .lab span{font-size:14px}
+.chip{justify-self:center;align-self:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 12px;font-size:14px;font-weight:700;text-align:center;line-height:1.3;max-width:100%}
+.both .chip .zh{font-size:13px}
+.day{grid-row:3;text-align:center;font-size:13px;color:var(--mute);border-top:3px solid var(--c);padding-top:4px;line-height:1.3}
+.day b{display:block;font-size:15px;color:var(--ink)}
+.nav{display:flex;gap:8px;overflow-x:auto;margin-top:18px;padding-bottom:4px}
+.nav a{flex:none;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:#fff;color:#0a4d99;outline:none}
+.legend{font-size:14px;color:var(--mute);margin:4px 0 18px}
+.star{color:var(--star);font-weight:800}
+/* itinerary */
+.days{list-style:none;margin:0;padding:0}
+.d{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,300px);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.d .dt{font-family:"Fredoka",sans-serif;line-height:1}
+.d .dt b{font-size:52px;font-weight:600;color:var(--c);display:block}
+.d .dt span{font-size:15px;color:var(--mute);display:block;margin-top:6px;font-family:"Nunito","Noto Sans HK",sans-serif;line-height:1.35}
+.pill{display:inline-block;font-size:13px;font-weight:800;color:var(--c);border:1.5px solid var(--c);border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.d h3{margin-bottom:10px}
+.it{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:8px 12px;margin:0}
+.it dt{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--c)}
+.it dd{margin:0}
+.side{display:flex;flex-direction:column;gap:10px}
+.box{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px}
+.box b{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.box.tip{background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+/* stays */
+.sum{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline;margin:10px 0 22px}
+.sum b{display:block;font:600 clamp(26px,3.2vw,34px) "Fredoka",sans-serif;color:var(--syd)}
+.stays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.st{border:1px solid var(--line);border-radius:16px;padding:18px}
+.st header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.st header h3{color:var(--c)}
+.st header span{font-size:14px;color:var(--mute);font-weight:700}
+.op{padding:12px 0;border-top:1px dashed var(--line)}
+.tag{font-size:13px;font-weight:800;border-radius:6px;padding:1px 8px;display:inline-block;margin-bottom:4px}
+.t-pick{background:color-mix(in srgb,var(--hv) 16%,var(--bg));color:var(--hv)}
+.t-alt{background:var(--card);color:var(--mute)}
+.t-up{background:color-mix(in srgb,var(--star) 14%,var(--bg));color:var(--star)}
+.op h4{font:600 17px "Fredoka","Noto Sans HK",sans-serif;margin:2px 0 4px}
+.op p{margin:4px 0 0;font-size:15px}
+.price{display:grid;grid-template-columns:minmax(110px,1fr) auto;gap:10px;align-items:center;margin-top:8px}
+.pb{position:relative;height:14px;background:var(--card);border-radius:7px}
+.pb i{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--hv) 22%,transparent);border-left:2px dashed var(--hv);border-right:2px dashed var(--hv)}
+.pb s{position:absolute;top:3px;bottom:3px;border-radius:5px;background:var(--c)}
+.price span{font-size:14px;font-weight:800;white-space:nowrap;text-align:right}
+.price span small{display:block;font-weight:600;color:var(--mute)}
+.extra{font-size:14px;color:var(--star);font-weight:700;margin-top:6px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:14px;align-items:center}
+.key i{display:inline-block;width:28px;height:12px;vertical-align:middle;margin-right:6px;background:color-mix(in srgb,var(--hv) 22%,transparent);border:2px dashed var(--hv);border-radius:3px}
+/* tips */
+.alt{background:var(--card)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:16px}
+.tp{background:var(--bg);border-radius:14px;padding:16px}
+.tp h3{font-size:18px;margin-bottom:6px}
+.tp p{margin:0;font-size:15px}
+.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:16px}
+.wx div{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.wx b{font:600 28px "Fredoka",sans-serif;color:var(--c);display:block;white-space:nowrap}
+footer{font-size:14px;color:var(--mute)}
+footer p{margin:6px 0;max-width:90ch}
+@media(max-width:900px){.d{grid-template-columns:90px minmax(0,1fr)}.side{grid-column:2}.stays{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.strip{display:flex;flex-direction:column;gap:8px}
+.blk{flex-direction:row;align-items:center}
+.blk svg{width:42%;height:84px;flex:none}
+.day{display:none}
+.chip{align-self:center}
+.d{grid-template-columns:minmax(0,1fr);gap:10px}
+.side{grid-column:auto}
+.d .dt{display:flex;align-items:baseline;gap:10px}
+.d .dt b{font-size:40px}
+.d .dt span{margin:0}
+}
+@media(prefers-reduced-motion:no-preference){.car{animation:drive 6s ease-in-out infinite alternate}@keyframes drive{from{transform:translateX(-6px)}to{transform:translateX(6px)}}}
+</style>
+</head>
+<body class="both">
+<header class="hero band">
+<div class="wrap">
+<div class="top">
+<div>
+<h1><span class="en">Sydney &amp; NSW family road trip</span><span class="zh" lang="zh-HK">悉尼及新南威爾斯親子自駕遊</span></h1>
+<p class="sub"><span class="en">2 adults + 2 girls (4 and 3) · Fri 13 – Sun 22 Aug 2027 · 9 nights, 4 bases, one hire car.</span><span class="zh" lang="zh-HK">2大2小（4歲及3歲女兒）· 2027年8月13日（五）至22日（日）· 9晚、4個落腳點、全程自駕。</span></p>
+</div>
+<div class="lang" role="group" aria-label="Language">
+<button id="l-both" data-l="both" aria-pressed="true">EN + 中</button>
+<button id="l-en" data-l="en" aria-pressed="false">EN</button>
+<button id="l-zh" data-l="zh" aria-pressed="false">中文</button>
+</div>
+</div>
+<div class="flights">
+<div class="fl"><span class="code">CX161</span><b class="nw">HKG 21:25 → SYD 09:35</b><span></span><small><span class="en">Departs Thu 12 Aug night, lands Fri 13 Aug morning · already booked</span><span class="zh" lang="zh-HK">8月12日（四）晚出發，13日（五）朝抵達 · 已訂</span></small></div>
+<div class="fl"><span class="code">CX162</span><b class="nw">SYD 10:10 → HKG 17:50</b><span></span><small><span class="en">Sun 22 Aug · be at Terminal 1 by 07:30</span><span class="zh" lang="zh-HK">8月22日（日）· 07:30前到達T1國際客運大樓</span></small></div>
+</div>
+<div class="figs">
+<div><b>9</b><span class="en">nights</span><span class="zh" lang="zh-HK">晚住宿</span></div>
+<div><b>4</b><span class="en">hotel changes kept low</span><span class="zh" lang="zh-HK">個落腳點，少搬酒店</span></div>
+<div><b class="nw">~900 km</b><span class="en">total driving</span><span class="zh" lang="zh-HK">總車程</span></div>
+<div><b class="nw">≤2 h</b><span class="en">longest leg without a stop</span><span class="zh" lang="zh-HK">每段最長不停車時間</span></div>
+<div><b class="nw">+2 h</b><span class="en">Sydney vs Hong Kong</span><span class="zh" lang="zh-HK">悉尼比香港快</span></div>
+</div>
+<div class="strip" id="strip" aria-label="Where you sleep each night"></div>
+<nav class="nav" aria-label="Sections">
+<a href="#days"><span class="en">Day by day</span><span class="zh" lang="zh-HK">每日行程</span></a>
+<a href="#stays"><span class="en">Where to stay</span><span class="zh" lang="zh-HK">住宿建議</span></a>
+<a href="#drive"><span class="en">Driving with kids</span><span class="zh" lang="zh-HK">親子自駕須知</span></a>
+<a href="#before"><span class="en">Before you fly</span><span class="zh" lang="zh-HK">出發前準備</span></a>
+</nav>
+</div>
+</header>
+
+<section class="band" id="days">
+<div class="wrap">
+<h2><span class="en">Day by day</span><span class="zh" lang="zh-HK">每日行程</span></h2>
+<p class="legend"><span class="star">★</span> <span class="en">Favourite with Hong Kong families. Big outings sit in the morning; afternoons leave room for naps.</span><span class="zh" lang="zh-HK">香港家庭至愛景點。大活動放朝早，下晝留時間俾小朋友瞓晏覺。</span></p>
+<ol class="days" id="dayList"></ol>
+</div>
+</section>
+
+<section class="band alt" id="stays">
+<div class="wrap">
+<h2><span class="en">Where to stay each night</span><span class="zh" lang="zh-HK">每晚住邊度</span></h2>
+<div class="sum" id="sum"></div>
+<div class="key"><span><i></i><span class="en">Your budget HKD 1,000–1,500 / night</span><span class="zh" lang="zh-HK">預算每晚 HKD 1,000–1,500</span></span><span><span class="en">Bars: typical August price per night</span><span class="zh" lang="zh-HK">色條：8月每晚一般價格</span></span></div>
+<div class="stays" id="stayList"></div>
+</div>
+</section>
+
+<section class="band" id="drive">
+<div class="wrap">
+<h2><span class="en">Driving with a 3- and 4-year-old in NSW</span><span class="zh" lang="zh-HK">喺新州帶3歲同4歲小朋友揸車</span></h2>
+<div class="tips" id="driveTips"></div>
+</div>
+</section>
+
+<section class="band alt" id="before">
+<div class="wrap">
+<h2><span class="en">Before you fly</span><span class="zh" lang="zh-HK">出發前準備</span></h2>
+<div class="wx" id="wx"></div>
+<div class="tips" id="flyTips"></div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p><span class="en">Hotel prices are typical August ranges for 2 adults + 2 small children, not live quotes, converted at 1 AUD ≈ HKD 5.1. Check live rates before booking; most of these have free cancellation if booked early.</span><span class="zh" lang="zh-HK">酒店價錢為8月一般價格範圍（2大2小），並非實時報價，以 1澳元 ≈ 5.1港元 換算。訂房前請查實時價；提早訂通常可免費取消。</span></p>
+<p><span class="en">Flight times are the published CX161/CX162 schedule; confirm on your booking. Attraction hours and fares change, so check each official site the week before.</span><span class="zh" lang="zh-HK">航班時間為 CX161/CX162 公布時刻表，請以機票為準。景點開放時間及票價會變，出發前一星期請再查官網。</span></p>
+</div>
+</footer>
+
+<script>
+{
+const t=(en,zh)=>`<span class="en">${en}</span><span class="zh" lang="zh-HK">${zh}</span>`;
+const S='<span class="star" title="HK family favourite">★</span> ';
+const RATE=5.1,LO=600,HI=2800;
+const fmt=n=>'HKD '+(Math.round(n/10)*10).toLocaleString('en-US');
+
+/* route strip: bases, nights, scenes */
+const scene={
+syd:`<svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="200" height="96" fill="color-mix(in srgb,var(--syd) 10%,var(--bg))"/><path d="M-10 70 Q100 6 210 70" fill="none" stroke="color-mix(in srgb,var(--syd) 45%,var(--bg))" stroke-width="6"/><path d="M-10 70 Q100 22 210 70" fill="none" stroke="color-mix(in srgb,var(--syd) 30%,var(--bg))" stroke-width="2"/><rect x="14" y="44" width="10" height="28" fill="color-mix(in srgb,var(--syd) 45%,var(--bg))"/><rect x="176" y="44" width="10" height="28" fill="color-mix(in srgb,var(--syd) 45%,var(--bg))"/><rect x="62" y="72" width="90" height="6" fill="color-mix(in srgb,var(--syd) 55%,var(--bg))"/><path d="M68 72 Q76 40 100 30 Q90 52 95 72Z" fill="#fff" stroke="color-mix(in srgb,var(--syd) 40%,#fff)"/><path d="M90 72 Q100 46 124 40 Q113 58 117 72Z" fill="#fff" stroke="color-mix(in srgb,var(--syd) 40%,#fff)"/><path d="M112 72 Q122 54 142 50 Q132 62 135 72Z" fill="#fff" stroke="color-mix(in srgb,var(--syd) 40%,#fff)"/><rect y="78" width="200" height="18" fill="var(--syd)"/><path d="M0 84 h30 M50 88 h40 M120 84 h30 M160 90 h30" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></svg>`,
+blu:`<svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="200" height="96" fill="color-mix(in srgb,var(--blu) 10%,var(--bg))"/><circle cx="40" cy="28" r="12" fill="color-mix(in srgb,#ffc94d 70%,var(--bg))"/><path d="M0 58 Q40 36 80 52 T160 42 T200 48 V96 H0Z" fill="color-mix(in srgb,var(--blu) 30%,var(--bg))"/><path d="M0 72 Q50 54 100 68 T200 62 V96 H0Z" fill="color-mix(in srgb,var(--blu) 55%,var(--bg))"/><path d="M116 80 V44 Q122 34 128 44 V80Z M132 80 V38 Q139 28 146 38 V80Z M150 80 V48 Q156 40 162 48 V80Z" fill="color-mix(in srgb,#c98a4a 80%,var(--blu))"/><path d="M116 80 V44 Q119 38 122 40 V80Z M132 80 V38 Q136 31 139 33 V80Z M150 80 V48 Q153 43 156 44 V80Z" fill="#fff" fill-opacity=".25"/><path d="M0 84 Q60 72 120 82 T200 80 V96 H0Z" fill="var(--blu)"/></svg>`,
+ps:`<svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="200" height="96" fill="color-mix(in srgb,var(--ps) 10%,var(--bg))"/><circle cx="160" cy="24" r="13" fill="color-mix(in srgb,#ffc94d 80%,var(--bg))"/><rect x="0" y="58" width="200" height="38" fill="color-mix(in srgb,var(--syd) 55%,var(--bg))"/><path d="M146 62 Q146 50 134 40 Q148 44 153 52 Q158 44 172 40 Q160 50 160 62Z" fill="color-mix(in srgb,#1d2a3a 85%,var(--bg))"/><path d="M128 64 q8 -4 16 0 M158 66 q8 -4 16 0" stroke="#fff" stroke-width="2" fill="none" stroke-opacity=".7"/><path d="M-10 96 V66 Q40 34 100 70 Q120 82 140 96Z" fill="color-mix(in srgb,#f2c98a 85%,var(--ps))"/><path d="M-10 96 V80 Q40 58 90 84 L100 96Z" fill="var(--ps)" fill-opacity=".55"/></svg>`,
+apt:`<svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="200" height="96" fill="color-mix(in srgb,var(--apt) 10%,var(--bg))"/><g class="car"><path d="M60 46 L150 40 Q164 40 164 46 Q164 52 150 52 L60 50Z" fill="color-mix(in srgb,var(--apt) 70%,var(--bg))"/><path d="M104 46 L84 22 L96 22 L124 46Z M104 48 L86 70 L98 70 L124 48Z M64 46 L56 32 L64 32 L74 46Z" fill="var(--apt)"/></g><rect y="78" width="200" height="18" fill="var(--apt)"/><path d="M10 87 h20 M50 87 h20 M90 87 h20 M130 87 h20 M170 87 h20" stroke="#fff" stroke-width="3"/></svg>`
+};
+const bases=[
+{k:'syd',col:'1/4',n:[t('Sydney','悉尼')],nights:t('3 nights · city','3晚 · 市區')},
+{k:'blu',col:'4/6',n:[t('Blue Mountains','藍山')],nights:t('2 nights · Leura','2晚 · 露拉')},
+{k:'ps',col:'6/9',n:[t('Port Stephens','史蒂芬港')],nights:t('3 nights · + Hunter Valley day trip','3晚 · 另加獵人谷一日遊')},
+{k:'apt',col:'9/10',n:[t('Airport','機場')],nights:t('1 night','1晚')}];
+const chips=[{col:'3/5',x:t('1 h 45 via koalas','經樹熊園 1小時45分')},{col:'5/7',x:t('3 h 40 via Reptile Park','經爬蟲公園 3小時40分')},{col:'8/10',x:t('2 h 45','2小時45分')}];
+const nightDays=[['13','Fri','五','syd'],['14','Sat','六','syd'],['15','Sun','日','syd'],['16','Mon','一','blu'],['17','Tue','二','blu'],['18','Wed','三','ps'],['19','Thu','四','ps'],['20','Fri','五','ps'],['21','Sat','六','apt']];
+let sh='';
+bases.forEach((b,i)=>{sh+=`<div class="blk" style="--c:var(--${b.k});grid-column:${b.col};grid-row:1">${scene[b.k]}<div class="lab"><b>${b.n[0]}</b><span>${b.nights}</span></div></div>`;if(chips[i])sh+=`<div class="chip" style="grid-column:${chips[i].col};grid-row:2"><span class="car-i">→</span> ${chips[i].x}</div>`;});
+sh+=nightDays.map((d,i)=>`<div class="day" style="--c:var(--${d[3]});grid-column:${i+1}"><b>${d[0]}</b>${t(d[1],'週'+d[2])}</div>`).join('');
+document.getElementById('strip').innerHTML=sh;
+
+/* itinerary */
+const days=[
+{d:'13',wd:['Fri','週五'],b:'syd',bn:t('Sydney','悉尼'),h:t('Land, settle in, aquarium','抵埗、入住、水族館'),drv:t('Airport → city · 20 min','機場 → 市區 · 20分鐘'),
+it:[['09:35',t('Land on CX161 at T1. Collect the hire car with two pre-booked child seats.','CX161 抵達T1，取車（預訂咗兩張兒童安全座椅）。')],
+['12:00',t('Drop bags at Meriton Suites Kent Street; lunch nearby.','去 Meriton Suites Kent Street 放低行李，附近食午餐。')],
+['14:00',S+t('SEA LIFE Sydney Aquarium (dugongs, sharks, penguins), then the free Darling Quarter playground.','悉尼海洋生物水族館（儒艮、鯊魚、企鵝），之後去免費嘅達令廣場兒童遊樂場。')],
+['18:00',t('Early Cantonese dinner in Haymarket Chinatown; Woolworths run for milk and snacks.','唐人街早啲食晚飯（粥粉麵、燒味）；去 Woolworths 買牛奶零食。')]],
+tip:t('After an overnight flight keep Day 1 indoors and close by, with a nap after lunch.','坐完通宵機，第一日留喺室內、就近玩，午飯後瞓個晏覺。')},
+{d:'14',wd:['Sat','週六'],b:'syd',bn:t('Sydney','悉尼'),h:t('Taronga Zoo by ferry','搭渡輪去塔龍加動物園'),drv:t('No driving · ferry from Circular Quay','唔使揸車 · 環形碼頭搭渡輪'),
+it:[['09:00',t('Ferry from Circular Quay to Taronga (12 min). Leave the car at the hotel.','環形碼頭搭渡輪去塔龍加（12分鐘），架車留喺酒店。')],
+['09:30',S+t('Sky Safari cable car to the top, giraffes with the Harbour Bridge behind, seal and bird shows.','坐 Sky Safari 纜車上山頂，長頸鹿配海港大橋做背景，睇海獅同雀鳥表演。')],
+['14:00',t('Ferry back; nap at the hotel.','搭渡輪返酒店瞓晏覺。')],
+['17:30',t('Opera House and Circular Quay as the lights come on.','黃昏去歌劇院同環形碼頭睇燈。')]],
+tip:t('Under-4s enter Taronga free. Bring the stroller: the zoo is built on a hill.','4歲以下免費入場。記得帶BB車，動物園建喺山坡上。')},
+{d:'15',wd:['Sun','週日'],b:'syd',bn:t('Sydney','悉尼'),h:t('Harbour walk and Bondi','海港漫步與邦迪海灘'),drv:t('City ↔ Bondi · 25 min each way','市區 ↔ 邦迪 · 單程25分鐘'),
+it:[['10:00',t('The Rocks Markets (weekends) and pancakes at Pancakes on the Rocks.','岩石區週末市集，喺 Pancakes on the Rocks 食班戟。')],
+['11:30',S+t('Royal Botanic Garden lawns to Mrs Macquarie\'s Chair: the classic Opera House + Bridge family photo.','行皇家植物園草地去麥夸里夫人椅：影歌劇院＋海港大橋經典全家福。')],
+['14:30',S+t('Drive to Bondi Beach: sand play, North Bondi playground, fish and chips.','揸車去邦迪海灘：玩沙、北邦迪遊樂場、炸魚薯條。')]],
+tip:t('Bondi parking is metered and easier after 3 pm. The sea is cold in August, so sand play only.','邦迪泊車要入錶，3點後較易搵位。8月海水凍，玩沙就好。')},
+{d:'16',wd:['Mon','週一'],b:'blu',bn:t('Blue Mountains','藍山'),h:t('Koalas, then up to the mountains','先見樹熊，再上藍山'),drv:t('City → Featherdale 45 min → Leura 1 h','市區 → 費瑟戴爾 45分鐘 → 露拉 1小時'),
+it:[['09:00',t('Check out and drive west to Featherdale Wildlife Park.','退房，向西揸車去費瑟戴爾野生動物園。')],
+['09:45',S+t('Hand-feed kangaroos and wallabies; close-up koala photo (holding koalas is not allowed in NSW).','親手餵袋鼠同小袋鼠；同樹熊近距離影相（新州唔准攬樹熊）。')],
+['13:00',t('Drive up to Leura while the girls nap; check in at Fairmont Resort.','小朋友車上瞓晏覺，揸車上露拉，入住 Fairmont Resort。')],
+['16:00',S+t('Echo Point lookout: the Three Sisters glowing at sunset.','回音角觀景台：睇三姊妹岩日落。')]],
+tip:t('The mountains are 3–11°C. Down jackets, beanies and gloves for everyone.','山上只有3–11°C，全家要羽絨、冷帽、手套。')},
+{d:'17',wd:['Tue','週二'],b:'blu',bn:t('Blue Mountains','藍山'),h:t('Scenic World and Leura village','景觀世界與露拉小鎮'),drv:t('Leura ↔ Katoomba · 10 min','露拉 ↔ 卡通巴 · 10分鐘'),
+it:[['09:30',S+t('Scenic World: the steepest passenger railway, glass-floor Skyway, Cableway and an easy rainforest boardwalk.','景觀世界：全球最斜觀光列車、玻璃底空中纜車、登山纜車，加平坦雨林木板路。')],
+['12:30',t('Lunch, cafés and the sweet shops of Leura Mall.','喺露拉大街食午餐、行咖啡店同糖果舖。')],
+['15:00',t('Resort time: indoor pool and KidsZone.','返酒店玩室內泳池同 KidsZone。')],
+['18:00',t('Optional Yulefest "Christmas in winter" dinner, a Blue Mountains tradition from June to August.','可選：Yulefest「冬季聖誕」晚餐，係藍山6至8月嘅傳統。')]],
+tip:t('The railway is very steep and fast: seat each girl between two adults.','觀光列車好斜好快，每個小朋友都坐喺兩個大人中間。')},
+{d:'18',wd:['Wed','週三'],b:'ps',bn:t('Port Stephens','史蒂芬港'),h:t('North to the coast','北上海岸'),drv:t('Leura → Somersby 2 h → Nelson Bay 1 h 40','露拉 → 森麻比 2小時 → 尼爾森灣 1小時40分'),
+it:[['09:00',t('Check out; drive to the Australian Reptile Park, Somersby.','退房，揸車去森麻比嘅澳洲爬蟲動物公園。')],
+['11:00',S+t('Kangaroo feeding, giant tortoises, the dinosaur trail and a reptile show.','餵袋鼠、睇巨龜、行恐龍步道、睇爬蟲表演。')],
+['13:30',t('Drive on to Port Stephens at nap time; check in at One Mile Beach.','趁瞓晏覺時間繼續北上，入住 One Mile Beach。')],
+['17:00',t('Playground, then a BBQ dinner at the park.','營地遊樂場放電，晚餐自己燒烤。')]],
+tip:t('Longest driving day, about 3 h 40 in all, split in two by the Reptile Park.','全程最長車程日，合共約3小時40分，中間喺爬蟲公園分兩段。')},
+{d:'19',wd:['Thu','週四'],b:'ps',bn:t('Port Stephens','史蒂芬港'),h:t('Whales and sand dunes','觀鯨與沙丘'),drv:t('Local hops · 15–30 min','區內短途 · 每段15–30分鐘'),
+it:[['10:00',S+t('Whale and dolphin cruise from Nelson Bay. August is peak humpback season.','尼爾森灣出海睇鯨魚同海豚，8月正值座頭鯨高峰期。')],
+['13:00',t('Fish and chips at Nelson Bay marina.','尼爾森灣碼頭食炸魚薯條。')],
+['15:00',S+t('Stockton sand dunes 4WD tour with sandboarding, then sunset on the dunes.','斯托克頓沙丘四驅車團加滑沙，沙丘上睇日落。')]],
+tip:t('Pick a 2–2.5 h cruise; infants 0–3 ride for a token fare. Ginger sweets help with seasickness.','揀2–2.5小時航程；0–3歲幼童象徵式收費。帶薑糖防暈浪。')},
+{d:'20',wd:['Fri','週五'],b:'ps',c:'hv',bn:t('Port Stephens','史蒂芬港'),h:t('Hunter Valley day trip','獵人谷一日遊'),drv:t('Nelson Bay ↔ Pokolbin · 1 h 20 each way','尼爾森灣 ↔ 獵人谷 · 單程1小時20分'),
+it:[['09:00',t('Drive inland to Pokolbin in the Hunter Valley.','向內陸揸車去獵人谷 Pokolbin。')],
+['10:30',S+t('Hunter Valley Gardens: the Storybook Garden and themed gardens.','獵人谷花園：童話故事花園及各主題花園。')],
+['13:00',t('Lunch, chocolate and cheese shops; wine tasting for whoever is not driving.','午餐，行朱古力同芝士店；唔揸車嗰位可以試酒。')],
+['15:00',t('Hunter Valley Zoo: hand-feed the animals.','獵人谷動物園：親手餵動物。')],
+['17:30',t('Back to Port Stephens before dark.','天黑前返到史蒂芬港。')]],
+tip:t('The driver stays at zero: random breath tests are common in NSW.','揸車嗰位滴酒不沾，新州隨機酒精測試好常見。')},
+{d:'21',wd:['Sat','週六'],b:'apt',bn:t('Airport','機場'),h:t('Stingrays, then back to Sydney','餵魔鬼魚，然後返悉尼'),drv:t('Nelson Bay → Sydney Airport · 2 h 45','尼爾森灣 → 悉尼機場 · 2小時45分'),
+it:[['09:00',t('Check out.','退房。')],
+['09:30',S+t('Irukandji Shark & Ray Encounters, Anna Bay: feed stingrays in a shallow pool.','安娜灣鯊魚魔鬼魚體驗館：喺淺水池餵魔鬼魚。')],
+['11:30',t('Drive to Sydney, lunch stop on the way.','揸車返悉尼，中途停低食午餐。')],
+['15:30',t('Optional last shopping at DFO Homebush outlets.','可選：DFO Homebush 特賣場最後掃貨。')],
+['18:00',t('Check in at the airport hotel, refuel and repack, early night.','入住機場酒店，入油、執行李，早啲瞓。')]],
+tip:t('Keep receipts: the GST refund (TRS) at the airport applies to AUD 300+ from one shop.','保留收據：同一間舖買滿 AUD 300，可喺機場辦理 GST 退稅（TRS）。')},
+{d:'22',wd:['Sun','週日'],b:'apt',bn:t('Departure day','回程日'),h:t('Home to Hong Kong','返香港'),drv:t('Hotel → T1 · 5 min','酒店 → T1 · 5分鐘'),
+it:[['07:00',t('Return the hire car at the airport (skip this if you stay at Rydges).','機場還車（住 Rydges 就早一晚還咗）。')],
+['07:30',t('Check in at Terminal 1.','T1 辦理登機手續。')],
+['10:10',t('CX162 departs; lands in Hong Kong around 17:50.','CX162 起飛，約17:50 抵達香港。')]],
+tip:t('Pack a change of clothes and snacks in the cabin bag for the 9-hour day flight.','手提行李帶套後備衫同零食，日機要飛9個鐘。')}];
+document.getElementById('dayList').innerHTML=days.map(x=>`<li class="d" style="--c:var(--${x.c||x.b})">
+<div class="dt"><b>${x.d}</b><span>${t('Aug · '+x.wd[0],'8月'+x.d+'日 '+x.wd[1])}</span></div>
+<div><span class="pill">${x.bn}</span><h3>${x.h}</h3><dl class="it">${x.it.map(i=>`<dt>${i[0]}</dt><dd>${i[1]}</dd>`).join('')}</dl></div>
+<div class="side"><div class="box"><b>${t('Drive','車程')}</b>${x.drv}</div><div class="box tip"><b>${t('Toddler tip','小朋友貼士')}</b>${x.tip}</div></div></li>`).join('');
+
+/* stays */
+const stays=[
+{k:'syd',n:3,h:t('Sydney city','悉尼市區'),dates:t('13–15 Aug · 3 nights','8月13–15日 · 3晚'),ops:[
+{ty:'pick',name:'Meriton Suites Kent Street',room:t('1-bedroom suite + sofa bed','一房套房＋梳化床'),aud:[240,300],why:t('Full kitchen and washer-dryer, pool, paid parking on site. 10 min walk to Darling Harbour and Chinatown.','全套廚房、洗衣乾衣機、泳池、酒店內有收費停車場。行10分鐘到情人港同唐人街。')},
+{ty:'up',name:'Pullman Quay Grand Sydney Harbour',room:t('1-bedroom apartment','一房公寓'),aud:[420,520],why:t('Right at Circular Quay: the Taronga ferry and Opera House are at the door, harbour views, kitchen. Saves parking and taxis on Days 2–3.','就喺環形碼頭：去塔龍加嘅渡輪同歌劇院就喺門口，有海景同廚房。第2–3日慳返泊車同的士錢。')}]},
+{k:'blu',n:2,h:t('Blue Mountains','藍山'),dates:t('16–17 Aug · 2 nights','8月16–17日 · 2晚'),ops:[
+{ty:'pick',name:'Fairmont Resort Blue Mountains – MGallery, Leura',room:t('Family or connecting room','家庭房或相連房'),aud:[230,330],why:t('Indoor and outdoor pools, KidsZone and big lawns, so a cold or wet day still works. Ask for a family room: standard rooms sleep 2.','有室內外泳池、KidsZone 兒童區同大草地，天凍落雨都有得玩。記得訂家庭房，標準房只住2人。')},
+{ty:'alt',name:'Leura Gardens Resort',room:t('Self-catering unit','有廚房單位'),aud:[170,230],why:t('Cheaper and quieter, near Leura village. Fewer kids\' facilities.','較平較靜，近露拉小鎮；兒童設施較少。')}]},
+{k:'ps',n:3,h:t('Port Stephens','史蒂芬港'),dates:t('18–20 Aug · 3 nights','8月18–20日 · 3晚'),ops:[
+{ty:'pick',name:'Ingenia Holidays One Mile Beach',room:t('2-bedroom cabin','兩房小屋'),aud:[180,280],why:t('A room of their own for the girls, kitchen and BBQ, playgrounds, pool with waterslide (unheated in winter), and the beach at the gate.','小朋友有自己房，有廚房同燒烤爐、遊樂場、有滑水梯泳池（冬天唔加熱），出門口就係海灘。')},
+{ty:'alt',name:'Oaks Port Stephens Pacific Blue Resort',room:t('1–2 bedroom apartment','一至兩房公寓'),aud:[170,240],why:t('Apartments with kitchens next to Salamander Bay shopping centre and supermarket. More hotel, less holiday park.','有廚房公寓，隔籬就係 Salamander Bay 商場同超市；較似酒店，冇營地咁好玩。')}]},
+{k:'apt',n:1,h:t('Sydney Airport','悉尼機場'),dates:t('21 Aug · 1 night','8月21日 · 1晚'),ops:[
+{ty:'pick',name:'Meriton Suites Mascot Central',room:t('1-bedroom suite','一房套房'),aud:[200,260],why:t('5 min to Terminal 1, washer for the last load of laundry, parking. Return the car at 07:00 on Sunday.','5分鐘到T1，有洗衣機洗埋最後一轉衫，有停車場。星期日朝7點還車。')},
+{ty:'up',name:'Rydges Sydney Airport Hotel',room:t('Family room','家庭房'),aud:[290,380],why:t('A 2-minute walk to the T1 departures hall. Return the car on Saturday evening, then walk two sleepy girls straight to check-in.','行2分鐘到T1離境大堂。星期六夜還車，星期日朝拖住兩個眼瞓嘅小朋友直接行去登機。')}]}];
+const tagName={pick:t('Our pick','首選'),alt:t('Cheaper option','平價之選'),up:t('Costs more, worth discussing','貴少少，值得考慮')};
+const pos=v=>((v-LO)/(HI-LO)*100).toFixed(1);
+let lo=0,hi=0;
+document.getElementById('stayList').innerHTML=stays.map(s=>{
+const pick=s.ops.find(o=>o.ty==='pick');lo+=pick.aud[0]*RATE*s.n;hi+=pick.aud[1]*RATE*s.n;
+return `<article class="st" style="--c:var(--${s.k})"><header><h3>${s.h}</h3><span>${s.dates}</span></header>${s.ops.map(o=>{
+const a=o.aud[0]*RATE,b=o.aud[1]*RATE;
+const ex=o.ty==='up'?`<div class="extra">${t('About +'+fmt(((o.aud[0]+o.aud[1])-(pick.aud[0]+pick.aud[1]))/2*RATE*s.n)+' for '+s.n+(s.n>1?' nights':' night')+' vs our pick','比首選多約 '+fmt(((o.aud[0]+o.aud[1])-(pick.aud[0]+pick.aud[1]))/2*RATE*s.n)+'（'+s.n+'晚）')}</div>`:'';
+return `<div class="op"><span class="tag t-${o.ty}">${tagName[o.ty]}</span><h4>${o.name}</h4><div style="font-size:14px;color:var(--mute)">${o.room}</div><p>${o.why}</p>
+<div class="price"><div class="pb"><i style="left:${pos(1000)}%;width:${(pos(1500)-pos(1000)).toFixed(1)}%"></i><s style="left:${pos(a)}%;width:${(pos(b)-pos(a)).toFixed(1)}%"></s></div><span>${fmt(a)}–${(Math.round(b/10)*10).toLocaleString('en-US')}<small>AUD ${o.aud[0]}–${o.aud[1]}</small></span></div>${ex}</div>`}).join('')}</article>`}).join('');
+document.getElementById('sum').innerHTML=`<div><b class="nw">${fmt(lo)}–${(Math.round(hi/10)*10).toLocaleString('en-US')}</b>${t('9 nights at our picks','首選住宿9晚合共')}</div><div><b class="nw">${fmt(lo/9)}–${(Math.round(hi/9/10)*10).toLocaleString('en-US')}</b>${t('average per night, inside your budget','平均每晚，符合預算')}</div>`;
+
+/* driving tips */
+const drive=[
+[t('Child seats: rent them with the car','兒童安全座椅：連車一齊租'),t('NSW law: your 3-year-old needs a forward-facing seat with a built-in harness; your 4-year-old a harness seat or booster (harness is safer). Seats must meet the Australian standard AS/NZS 1754, so Hong Kong seats do not count. Pre-book two with the car.','新州法例：3歲要用有內置安全帶嘅前向座椅；4歲用內置安全帶座椅或增高座（內置安全帶較安全）。座椅要符合澳洲標準 AS/NZS 1754，香港帶去嘅唔合規，租車時預訂兩張。')],
+[t('Licence','駕駛執照'),t('Your full Hong Kong licence (it is in English) plus passport is accepted for visitors. Some hire desks still ask for an International Driving Permit: get one from the HK Transport Department to be safe.','遊客可用香港正式駕駛執照（有英文）連護照。部分租車公司仍會要國際車牌，出發前去運輸署申請一張最穩陣。')],
+[t('Same side as Hong Kong','同香港一樣靠左行'),t('Australia drives on the left. At roundabouts give way to cars already on it, coming from your right.','澳洲靠左行車。迴旋處要讓已喺迴旋處內、從右邊嚟嘅車。')],
+[t('Tolls and parking','隧道橋費與泊車'),t('Sydney motorways are cashless; the hire car\'s e-tag bills you later plus a small fee. Hotel parking in the city is about AUD 35–50 a day.','悉尼收費公路全部無現金，租車嘅電子標籤會之後連手續費收錢。市區酒店泊車每日約 AUD 35–50。')],
+[t('School zones and cameras','學校區與測速相機'),t('August is school term: 40 km/h near schools 8–9:30 am and 2:30–4 pm on weekdays. Speed and phone cameras are everywhere.','8月係開學期：平日早上8–9:30、下午2:30–4，學校區限速40公里。測速同手機偵測相機好多。')],
+[t('Kangaroos at dusk','黃昏小心袋鼠'),t('Sunset is around 5:30 pm. Plan to arrive before dark on country roads: kangaroos and wombats wander onto them.','日落約下午5點半。郊區路段盡量天黑前到埗，袋鼠同袋熊會走出馬路。')]];
+document.getElementById('driveTips').innerHTML=drive.map(d=>`<div class="tp" style="background:var(--card)"><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('');
+
+/* before you fly */
+const wx=[['syd',t('Sydney','悉尼'),'9–18°C',t('Crisp, mostly sunny','清爽，多數晴天')],['blu',t('Blue Mountains','藍山'),'3–11°C',t('Cold; frosty mornings','寒冷，清晨有霜')],['ps',t('Port Stephens','史蒂芬港'),'9–19°C',t('Mild and breezy at sea','溫和，海上有風')],['hv',t('Hunter Valley','獵人谷'),'5–18°C',t('Cool nights','晚上涼')]];
+document.getElementById('wx').innerHTML=wx.map(w=>`<div style="--c:var(--${w[0]})"><span style="font-weight:800">${w[1]}</span><b>${w[2]}</b><span style="font-size:14px">${w[3]}</span></div>`).join('');
+const fly=[
+[t('ETA visa for all four','四人都要申請 ETA'),t('HKSAR passport holders apply on the AustralianETA app, one application per person including the girls. Other passports: check eligibility first.','持特區護照可用 AustralianETA 手機程式申請，每人一份，小朋友都要。其他護照請先查資格。')],
+[t('Declare all food','所有食物都要申報'),t('Australia is strict: meat products, eggs and fresh fruit are usually seized and fines are high. Declare everything, or buy snacks at Woolworths or Coles.','澳洲檢疫好嚴：肉類製品、蛋、新鮮水果通常會被沒收，罰款好重。全部申報，或者到埗先喺 Woolworths／Coles 買零食。')],
+[t('Pack for winter','帶冬天衫'),t('Layers plus down jackets for the mountains, waterproof jackets for the boat and dunes, sunscreen (the winter sun is still strong), and a Type I plug adapter.','洋蔥式穿衣，上藍山要羽絨；出海同沙丘要防風防水外套；照搽防曬（冬天太陽都猛）；帶澳洲 I 型插頭轉換器。')],
+[t('Age-based tickets','按年齡收費'),t('Many attractions let under-4s in free; your 4-year-old will usually pay a child fare. Carry the passports as proof of age.','好多景點4歲以下免費，4歲大女通常要買小童飛。帶定護照證明年齡。')],
+[t('If you need help','緊急求助'),t('Emergency: 000. Healthdirect nurse line, 24 h: 1800 022 222. Pharmacies such as Chemist Warehouse stock children\'s Panadol and Nurofen.','緊急電話：000。Healthdirect 24小時護士熱線：1800 022 222。Chemist Warehouse 等藥房有兒童必理痛同 Nurofen。')],
+[t('Plan B for rain','落雨後備方案'),t('Sydney: Australian National Maritime Museum or WILD LIFE Sydney Zoo at Darling Harbour. Blue Mountains: the resort\'s indoor pool. Port Stephens: swap the dunes and Hunter Valley days.','悉尼：情人港嘅澳洲國家海事博物館或悉尼野生動物園。藍山：酒店室內泳池。史蒂芬港：沙丘同獵人谷兩日對調。')]];
+document.getElementById('flyTips').innerHTML=fly.map(d=>`<div class="tp"><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('');
+
+/* language toggle */
+const setL=l=>{document.body.className=l==='both'?'both':'l-'+l;document.documentElement.lang=l==='zh'?'zh-HK':'en';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('trip-lang',l)}catch(e){}};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.l)));
+let saved=null;try{saved=localStorage.getItem('trip-lang')}catch(e){}
+if(saved)setL(saved);
+}
+</script>
+</body>
+</html>
