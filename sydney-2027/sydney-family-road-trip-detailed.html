@@ -221,6 +221,33 @@ footer p{margin:6px 0;max-width:90ch}
 
 /* keep the language toggle working on the two-line leg titles */
 .l-en .leg h3 .tt.zh,.l-zh .leg h3 .tt.en{display:none}
+
+/* ===== google map (new section) ===== */
+.gmgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:22px;margin-top:16px;align-items:start}
+.gmmain{display:flex;flex-direction:column;gap:10px}
+.gmframe{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#d3e8fa}
+.gmframe iframe{display:block;width:100%;height:clamp(380px,52vw,600px);border:0}
+.gmbar{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:15px}
+.gmbar .gmnow{font-weight:700}
+.gmbar .gmnow b{color:var(--c)}
+.gmopen{font-weight:800;color:var(--syd);text-decoration:none;border:1.5px solid var(--syd);border-radius:999px;padding:5px 14px;white-space:nowrap}
+.gmopen:hover,.gmopen:focus-visible{background:var(--syd);color:#fff;outline:none}
+.gmside{display:flex;flex-direction:column;gap:8px}
+.gmstops{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.gmbtn{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;text-align:left;background:var(--bg);border:2px solid transparent;border-radius:12px;padding:8px 12px;cursor:pointer;color:var(--ink);font:inherit}
+.gmbtn:hover{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.gmbtn:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+.gmbtn[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.gmbtn b{display:block;font-size:15px;color:var(--c);line-height:1.3}
+.gmbtn .ms{font-size:13.5px;color:var(--mute);display:block;line-height:1.35}
+.gmsubs{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 2px 46px}
+.gmsub{font:700 13.5px "Nunito","Noto Sans HK",sans-serif;color:var(--c);background:var(--bg);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:34px}
+.gmsub:hover{background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.gmsub:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+.gmsub[aria-pressed=true]{background:var(--c);color:#fff;border-color:var(--c)}
+.gmsub[aria-pressed=true] .zh{color:#fff}
+@media(max-width:900px){.gmgrid{grid-template-columns:minmax(0,1fr)}.gmframe iframe{height:clamp(320px,70vw,480px)}}
+@media(max-width:600px){.gmsubs{margin-left:0}}
 </style>
 </head>
 <body class="both">
@@ -252,6 +279,7 @@ footer p{margin:6px 0;max-width:90ch}
 <nav class="nav" aria-label="Sections">
 <a href="#days"><span class="en">Day by day</span><span class="zh" lang="zh-HK">每日行程</span></a>
 <a href="#map"><span class="en">Route map</span><span class="zh" lang="zh-HK">路線地圖</span></a>
+<a href="#gmap"><span class="en">Google Map</span><span class="zh" lang="zh-HK">Google 地圖</span></a>
 <a href="#route"><span class="en">Route info</span><span class="zh" lang="zh-HK">路線資料</span></a>
 <a href="#stays"><span class="en">Where to stay</span><span class="zh" lang="zh-HK">住宿建議</span></a>
 <a href="#drive"><span class="en">Driving with kids</span><span class="zh" lang="zh-HK">親子自駕須知</span></a>
@@ -294,6 +322,32 @@ footer p{margin:6px 0;max-width:90ch}
 </div>
 </div>
 <p class="mapnote"><span class="en">Stylised map drawn from OpenStreetMap coastline data (© OpenStreetMap contributors). Roads are simplified; follow your GPS on the day.</span><span class="zh" lang="zh-HK">示意地圖，海岸線資料來自 OpenStreetMap（© OpenStreetMap contributors）。道路經簡化，當日請跟 GPS。</span></p>
+</div>
+</section>
+
+<section class="band" id="gmap">
+<div class="wrap">
+<h2><span class="en">Google Map: explore each stop</span><span class="zh" lang="zh-HK">Google 地圖：逐站睇</span></h2>
+<p class="legend"><span class="en">Pick a stop and the embedded Google Map jumps straight to it. Drag, zoom or switch to satellite inside the map.</span><span class="zh" lang="zh-HK">揀一個站，內嵌嘅 Google 地圖就會即刻跳去嗰度。可以喺地圖入面拖動、縮放或者轉做衛星圖。</span></p>
+<div class="gmgrid">
+<div class="gmmain">
+<div class="gmframe"><iframe id="gmFrame" src="https://www.google.com/maps/embed?origin=mfe&pb=!1m37!4m36!4m3!3m2!1d-33.935!2d151.181!4m3!3m2!1d-33.8699!2d151.2047!4m3!3m2!1d-33.7658!2d150.8843!4m3!3m2!1d-33.7157!2d150.3318!4m3!3m2!1d-33.418!2d151.2772!4m3!3m2!1d-32.7772!2d152.1136!4m3!3m2!1d-32.7753!2d151.2947!4m3!3m2!1d-32.7772!2d152.1136!4m3!3m2!1d-33.935!2d151.181" title="Google Map of the trip stops" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<div class="gmbar"><span class="gmnow" id="gmNow" aria-live="polite" style="--c:var(--syd)"></span><a class="gmopen" id="gmOpen" href="https://www.google.com/maps/dir/?api=1&amp;origin=-33.9350,151.1810&amp;destination=-33.9350,151.1810&amp;waypoints=-33.8699,151.2047%7C-33.7658,150.8843%7C-33.7157,150.3318%7C-33.4180,151.2772%7C-32.7772,152.1136%7C-32.7753,151.2947%7C-32.7772,152.1136&amp;travelmode=driving" target="_blank" rel="noopener"><span class="en">Open in Google Maps ↗</span><span class="zh" lang="zh-HK">喺 Google 地圖開啟 ↗</span></a></div>
+<p class="mapnote"><span class="en">The map is loaded from Google Maps and needs an internet connection. Stop pins use the same positions as the route map above.</span><span class="zh" lang="zh-HK">地圖由 Google Maps 載入，需要互聯網連線。各站位置同上面路線地圖一樣。</span></p>
+</div>
+<div class="gmside">
+<ol class="gmstops" aria-label="Map stops">
+<li><button type="button" class="gmbtn" data-gm="all" aria-pressed="true" style="--c:var(--syd)"><span class="mnum" aria-hidden="true">◎</span><span><b><span class="en">Whole route · all stops</span><span class="zh" lang="zh-HK">全條路線 · 所有站</span></b><span class="ms"><span class="en">Driving route in travel order, airport to airport</span><span class="zh" lang="zh-HK">按行程次序嘅行車路線，由機場到機場</span></span></span></button></li>
+<li><button type="button" class="gmbtn" data-gm="syd" aria-pressed="false" style="--c:var(--syd)"><span class="mnum" aria-hidden="true">1</span><span><b><span class="en">Sydney city</span><span class="zh" lang="zh-HK">悉尼市區</span></b><span class="ms"><span class="en">3 nights, 13–15 Aug</span><span class="zh" lang="zh-HK">3晚，8月13–15日</span></span></span></button></li>
+<li><button type="button" class="gmbtn" data-gm="feath" aria-pressed="false" style="--c:var(--syd)"><span class="mnum" aria-hidden="true">2</span><span><b><span class="en">Featherdale Wildlife Park</span><span class="zh" lang="zh-HK">費瑟戴爾野生動物園</span></b><span class="ms"><span class="en">Koala stop, 16 Aug</span><span class="zh" lang="zh-HK">樹熊站 · 8月16日</span></span></span></button></li>
+<li><button type="button" class="gmbtn" data-gm="leura" aria-pressed="false" style="--c:var(--blu)"><span class="mnum" aria-hidden="true">3</span><span><b><span class="en">Blue Mountains · Leura</span><span class="zh" lang="zh-HK">藍山 · 露拉</span></b><span class="ms"><span class="en">2 nights, 16–17 Aug</span><span class="zh" lang="zh-HK">2晚，8月16–17日</span></span></span></button><div class="gmsubs" style="--c:var(--blu)"><button type="button" class="gmsub" data-gm="katoomba" aria-pressed="false"><span class="en">Katoomba · Scenic World</span><span class="zh" lang="zh-HK">卡通巴 · 景觀世界</span></button></div></li>
+<li><button type="button" class="gmbtn" data-gm="reptile" aria-pressed="false" style="--c:var(--ps)"><span class="mnum" aria-hidden="true">4</span><span><b><span class="en">Australian Reptile Park, Somersby</span><span class="zh" lang="zh-HK">澳洲爬蟲動物公園（森麻比）</span></b><span class="ms"><span class="en">Lunch stop, 18 Aug</span><span class="zh" lang="zh-HK">午餐站 · 8月18日</span></span></span></button></li>
+<li><button type="button" class="gmbtn" data-gm="ps" aria-pressed="false" style="--c:var(--ps)"><span class="mnum" aria-hidden="true">5</span><span><b><span class="en">Port Stephens</span><span class="zh" lang="zh-HK">史蒂芬港</span></b><span class="ms"><span class="en">3 nights, 18–20 Aug · One Mile Beach</span><span class="zh" lang="zh-HK">3晚，8月18–20日 · One Mile Beach</span></span></span></button><div class="gmsubs" style="--c:var(--ps)"><button type="button" class="gmsub" data-gm="nelson" aria-pressed="false"><span class="en">Nelson Bay</span><span class="zh" lang="zh-HK">尼爾森灣</span></button><button type="button" class="gmsub" data-gm="onemile" aria-pressed="false"><span class="en">One Mile Beach</span><span class="zh" lang="zh-HK">One Mile Beach</span></button><button type="button" class="gmsub" data-gm="anna" aria-pressed="false"><span class="en">Anna Bay · Irukandji</span><span class="zh" lang="zh-HK">安娜灣 · Irukandji</span></button></div></li>
+<li><button type="button" class="gmbtn" data-gm="hv" aria-pressed="false" style="--c:var(--hv)"><span class="mnum" aria-hidden="true">6</span><span><b><span class="en">Hunter Valley · Pokolbin</span><span class="zh" lang="zh-HK">獵人谷 · Pokolbin</span></b><span class="ms"><span class="en">Day trip, 20 Aug · Hunter Valley Gardens</span><span class="zh" lang="zh-HK">一日遊 · 8月20日 · 獵人谷花園</span></span></span></button></li>
+<li><button type="button" class="gmbtn" data-gm="apt" aria-pressed="false" style="--c:var(--apt)"><span class="mnum" aria-hidden="true">7</span><span><b><span class="en">Sydney Airport</span><span class="zh" lang="zh-HK">悉尼機場</span></b><span class="ms"><span class="en">Land 13 Aug · 1 night 21 Aug · fly home 22 Aug</span><span class="zh" lang="zh-HK">8月13日抵埗 · 21日住1晚 · 22日回程</span></span></span></button></li>
+</ol>
+</div>
+</div>
 </div>
 </section>
 
@@ -487,6 +541,41 @@ const setL=l=>{document.body.className=l==='both'?'both':'l-'+l;document.documen
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.l)));
 let saved=null;try{saved=localStorage.getItem('trip-lang')}catch(e){}
 if(saved)setL(saved);
+}
+</script>
+
+<script>
+/* ===== google map section: switch the embedded map when a stop is picked ===== */
+{
+const GM_BASE='https://www.google.com/maps/embed?origin=mfe&pb=';
+const GM_ROUTE='!1m37!4m36!4m3!3m2!1d-33.935!2d151.181!4m3!3m2!1d-33.8699!2d151.2047!4m3!3m2!1d-33.7658!2d150.8843!4m3!3m2!1d-33.7157!2d150.3318!4m3!3m2!1d-33.418!2d151.2772!4m3!3m2!1d-32.7772!2d152.1136!4m3!3m2!1d-32.7753!2d151.2947!4m3!3m2!1d-32.7772!2d152.1136!4m3!3m2!1d-33.935!2d151.181';
+const GM_PTS={"all": {"c": "syd", "en": "Whole route · all stops", "zh": "全條路線 · 所有站", "lat": null, "lon": null, "z": null}, "syd": {"c": "syd", "en": "Sydney city", "zh": "悉尼市區", "lat": -33.8699, "lon": 151.2047, "z": 15}, "feath": {"c": "syd", "en": "Featherdale Wildlife Park", "zh": "費瑟戴爾野生動物園", "lat": -33.7658, "lon": 150.8843, "z": 16}, "leura": {"c": "blu", "en": "Blue Mountains · Leura", "zh": "藍山 · 露拉", "lat": -33.7157, "lon": 150.3318, "z": 14}, "reptile": {"c": "ps", "en": "Australian Reptile Park, Somersby", "zh": "澳洲爬蟲動物公園（森麻比）", "lat": -33.418, "lon": 151.2772, "z": 15}, "ps": {"c": "ps", "en": "Port Stephens", "zh": "史蒂芬港", "lat": -32.7772, "lon": 152.1136, "z": 13}, "hv": {"c": "hv", "en": "Hunter Valley · Pokolbin", "zh": "獵人谷 · Pokolbin", "lat": -32.7753, "lon": 151.2947, "z": 14}, "apt": {"c": "apt", "en": "Sydney Airport", "zh": "悉尼機場", "lat": -33.935, "lon": 151.181, "z": 14}, "nelson": {"c": "ps", "en": "Nelson Bay", "zh": "尼爾森灣", "lat": -32.7218, "lon": 152.1441, "z": 14}, "onemile": {"c": "ps", "en": "One Mile Beach", "zh": "One Mile Beach", "lat": -32.7772, "lon": 152.1136, "z": 14}, "anna": {"c": "ps", "en": "Anna Bay · Irukandji", "zh": "安娜灣 · Irukandji", "lat": -32.7701, "lon": 152.0661, "z": 14}, "katoomba": {"c": "blu", "en": "Katoomba · Scenic World", "zh": "卡通巴 · 景觀世界", "lat": -33.729, "lon": 150.3013, "z": 14}};
+const frame=document.getElementById('gmFrame');
+const now=document.getElementById('gmNow');
+const open=document.getElementById('gmOpen');
+const btns=[...document.querySelectorAll('#gmap [data-gm]')];
+let cur='all';
+const lang=()=>document.body.classList.contains('l-zh')?'!3m1!1szh-HK!5m1!1szh-HK':'';
+function show(key,force){
+  const p=GM_PTS[key]; if(!p||!frame) return;
+  const src=key==='all'?GM_BASE+GM_ROUTE+lang():GM_BASE+'!1m3!2m1!1s'+p.lat+','+p.lon+'!6i'+p.z+lang();
+  if(force||key!==cur||frame.getAttribute('src')!==src) frame.setAttribute('src',src);
+  cur=key;
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm===key?'true':'false'));
+  now.style.setProperty('--c','var(--'+p.c+')');
+  now.innerHTML='<span class="en">Showing: </span><span class="zh" lang="zh-HK">顯示緊：</span><b><span class="en">'+p.en+'</span><span class="zh" lang="zh-HK">'+p.zh+'</span></b>';
+  frame.title='Google Map: '+p.en;
+  if(key==='all'){open.href='https://www.google.com/maps/dir/?api=1&origin=-33.9350,151.1810&destination=-33.9350,151.1810&waypoints=-33.8699,151.2047%7C-33.7658,150.8843%7C-33.7157,150.3318%7C-33.4180,151.2772%7C-32.7772,152.1136%7C-32.7753,151.2947%7C-32.7772,152.1136&travelmode=driving';}
+  else{open.href='https://www.google.com/maps/search/?api=1&query='+p.lat+'%2C'+p.lon;}
+}
+btns.forEach(b=>b.addEventListener('click',()=>{show(b.dataset.gm);
+  /* on phones the stop list sits below the map: bring the map back into view if it scrolled away */
+  const r=frame.getBoundingClientRect();
+  if(r.top<64||r.bottom>innerHeight+40){frame.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+}));
+let wasZh=document.body.classList.contains('l-zh');
+new MutationObserver(()=>{const z=document.body.classList.contains('l-zh');if(z!==wasZh){wasZh=z;show(cur,true);}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+show('all',true);
 }
 </script>
 </body>
